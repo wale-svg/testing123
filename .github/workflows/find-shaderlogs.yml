@@ -1,0 +1,25 @@
+name: find-shaderlogs
+on: [push, workflow_dispatch]
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: NxNative-Build-Logs
+          run-id: 45608060595
+          github-token: ${{ github.token }}
+          path: logs
+
+      - name: Shader build logs
+        run: |
+          find logs -type f | head -60
+          echo "=== mentions of DLC / aoc ==="
+          grep -rIn -i -E "dlc|aoc" logs | cut -c1-220 | head -30
+          echo "=== shader counts and misses ==="
+          grep -rIn -i -E "shader.*(total|found|missing|unmatched|skipped|container|groups)|ModelShader" logs | cut -c1-220 | head -40
