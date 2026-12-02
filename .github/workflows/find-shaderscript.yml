@@ -1,0 +1,19 @@
+name: find-shaderscript
+on: [push, workflow_dispatch]
+
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: wale-svg/nxnative-wale
+          ref: no-bc
+          path: nx
+
+      - name: How shaders are collected
+        run: |
+          cd nx
+          grep -n -i -E "dlc|aoc|shader_versions|romfs_sources|--dlc" scripts/build_ipa_from_nsp.py | cut -c1-220 | head -50
+          echo "=== shader_split sources ==="
+          grep -n -i -E "dlc|aoc|source|RomFS|walk|\.szs|\.bnsh|bfres" dm/gfx/tools/shader_split.py | cut -c1-220 | head -50
