@@ -12,14 +12,16 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: NxNative-Build-Logs
-          run-id: 45608060595
+          run-id: 123456789
           github-token: ${{ github.token }}
           path: logs
 
-      - name: Shader build logs
+      - name: Shader logs
         run: |
-          find logs -type f | head -60
-          echo "=== mentions of DLC / aoc ==="
-          grep -rIn -i -E "dlc|aoc" logs | cut -c1-220 | head -30
-          echo "=== shader counts and misses ==="
-          grep -rIn -i -E "shader.*(total|found|missing|unmatched|skipped|container|groups)|ModelShader" logs | cut -c1-220 | head -40
+          cd logs/0100F8F0000A2000_build/logs
+          for f in shader_split.log dmsh_build.log shader_regressions.log aoc_101.log; do
+            echo "=================== $f ($(wc -l < $f) lines)"
+            head -25 $f | cut -c1-240
+            echo "..."
+            tail -25 $f | cut -c1-240
+          done
