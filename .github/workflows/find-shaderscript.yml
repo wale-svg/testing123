@@ -11,9 +11,13 @@ jobs:
           ref: no-bc
           path: nx
 
-      - name: How shaders are collected
+      - name: Missing shader notes
         run: |
           cd nx
-          grep -n -i -E "dlc|aoc|shader_versions|romfs_sources|--dlc" scripts/build_ipa_from_nsp.py | cut -c1-220 | head -50
-          echo "=== shader_split sources ==="
-          grep -n -i -E "dlc|aoc|source|RomFS|walk|\.szs|\.bnsh|bfres" dm/gfx/tools/shader_split.py | cut -c1-220 | head -50
+          echo "=== docs: not in the shader map ==="
+          grep -rn -i -A6 "not in the shader map" docs/reference/shaders.md docs/agents/symptoms.md | cut -c1-420 | head -60
+          echo "=== shader_split usage and capture ==="
+          sed -n 66,76p dm/gfx/tools/shader_split.py | cut -c1-600
+          grep -rn "GLSLC_CAPTURE" dm/gfx/tools/shader_split.py dm/host dm/gfx | cut -c1-260 | head -12
+          echo "=== how the build calls it ==="
+          grep -n "shader_split" scripts/build_ipa_from_nsp.py | cut -c1-260 | head -20
